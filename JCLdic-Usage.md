@@ -1,6 +1,8 @@
 # JCLdic Usage
 
- 
+## CSV format Usage 
+
+[jcldic_csv_usage.py](https://gist.github.com/BrambleXu/2d443e3c894f230195bf1b098c63b963)
 
 ## MeCab format Usage
 
