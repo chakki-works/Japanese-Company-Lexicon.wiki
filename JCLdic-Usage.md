@@ -100,6 +100,14 @@ echo "TISインテックグループのTIS株式会社は、自然言語処理�
 
 ### Python
 
+Considering the trade-off between dictionary size and searching performance, we delete zenkaku(全角) names and only preserve the hankaku(半角) names. For example, we delete `'株式会社ＫＡＤＯＫＡＷＡ'` but preserve `'株式会社KADOKAWA'`. If you deal with text with JCLdic, we recommend first normalize the text to hankaku format.
+
+```python
+import unicodedata
+
+text = unicodedata.normalize('NFKC', text) # convert zenkaku to hankaku
+```
+
 #### 1 parse method
 
 ```
