@@ -110,12 +110,20 @@ text = unicodedata.normalize('NFKC', text) # convert zenkaku to hankaku
 
 #### 1 parse method
 
+When creating Mecab tagger, we can specify system dictionary by `-d` option, and user dictionary by `-u` option.
+
+```
+# template
+tagger = MeCab.Tagger('-d /usr/local/lib/mecab/dic/mecab-ipadic-neologd -u /usr/local/lib/mecab/dic/userdic/userdic.dic')
+```
+The parsing code.
+
 ```
 import unicodedata
 import MeCab
 
-# 1 specify dictionary by option
-# tagger = MeCab.Tagger('-d /usr/local/lib/mecab/dic/user_dict/jcl_slim_mecab.dic')
+# 1 specify user dictionary by -u option
+# tagger = MeCab.Tagger('-u /usr/local/lib/mecab/dic/user_dict/jcl_slim_mecab.dic')
 
 # 2 import multiple dictionaries by mecabrc
 tagger = MeCab.Tagger('-r /usr/local/etc/mecabrc')
@@ -151,7 +159,7 @@ import unicodedata
 import MeCab
 
 # 1 specify dictionary by option
-# tagger = MeCab.Tagger('-d /usr/local/lib/mecab/dic/user_dict/jcl_slim_mecab.dic')
+# tagger = MeCab.Tagger('-u /usr/local/lib/mecab/dic/user_dict/jcl_slim_mecab.dic')
 
 # 2 import multiple dictionaries by mecabrc
 tagger = MeCab.Tagger('-r /usr/local/etc/mecabrc')
